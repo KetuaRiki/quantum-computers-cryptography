@@ -3,180 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RR - QUANTUM COMPUTERS & CRYPTOGRAPHY</title>
+<title>RR - QUANTUM COMPUTERS & CRYPTOGRAPHY - Cek Harga Aset</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;color:#1a1400;text-align:center;background:#f5c542}
-.w{max-width:1000px;margin:auto;padding:14px 12px 80px}
-.t{background:#fff7cc;border:2px solid #8a6500;border-radius:18px;padding:18px 12px}
-.b{display:inline-block;border:1px solid #8a6500;color:#8a6500;padding:6px 14px;border-radius:999px;font-weight:900;font-size:11px;background:#fff}
-h1{font-size:32px;line-height:1.15;margin:12px 0 0;color:#2a1c00}
-h1 .gold{color:#8a6500}
-.s{font-weight:900;font-size:13px}
-.btn{width:100%;max-width:520px;margin:14px auto 0;border:2px solid #1a1400;border-radius:12px;background:#1a1400;padding:14px;cursor:pointer}
-.btn span{font-weight:900;font-size:18px;color:#f5c542}
-.c2{display:flex;gap:12px;justify-content:center;margin:16px 0}
-.cb{width:48%;max-width:300px}
-.rg{aspect-ratio:1/1;border-radius:50%;border:2px solid #8a6500;display:flex;align-items:center;justify-content:center;background:#fff7cc}
-.cn{width:62%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff7c0,#f5c542 35%,#b8860b 70%,#3a2600);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#2b1a00}
-.cl{background:#1a1400;color:#f5c542;font-weight:900;padding:8px;border-radius:8px;margin-top:8px;font-size:12px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;text-align:left}
-.cd{background:#fffdf0;border:1px solid #8a6500;border-radius:14px;padding:12px;font-size:13px;line-height:1.6}
-.cd b{color:#8a6500}
-.rm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;text-align:center}
-.rm div{background:#fff;border:1px solid #8a6500;border-radius:8px;padding:10px 4px;font-weight:900;font-size:11px;cursor:pointer}
-.price{background:#fffdf0;border:1px solid #8a6500;border-radius:14px;padding:12px;margin-top:12px}
-.price b{color:#8a6500}
-.box{display:none;margin-top:10px;background:#fff;border:1px solid #8a6500;border-radius:10px;padding:12px;text-align:left;font-size:13px}
-.box b{color:#8a6500}
-.gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;text-align:center}
-.gal div{background:#fff7cc;border:1px solid #8a6500;border-radius:10px;padding:18px 4px;font-size:24px}
-.gal small{display:block;font-size:11px;color:#8a6500;font-weight:900}
-#ts{display:none;margin-top:12px;border:2px solid #8a6500;border-radius:16px;padding:14px 8px;background:#fff7cc}
-#ts h2{margin:0;font-size:20px;color:#8a6500}
-.so{position:relative;max-width:480px;aspect-ratio:1/1;margin:14px auto;border:1px dashed #8a6500;border-radius:50%;background:#fffdf0}
-.cbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1/1;border-radius:50%;background:#f5c542;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#000}
-.pl{position:absolute;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;background:#1a1400;border:1px solid #8a6500;cursor:pointer;color:#f5c542}
-.pl small{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;background:#1a1400;color:#f5c542;padding:1px 5px;border-radius:999px;white-space:nowrap}
-.p1{left:50%;top:2%;transform:translate(-50%,0)}
-.p2{left:82%;top:22%}
-.p3{left:82%;top:68%}
-.p4{left:50%;top:92%;transform:translate(-50%,-100%)}
-.p5{left:8%;top:68%}
-.p6{left:8%;top:22%}
-.bt{position:fixed;left:0;right:0;bottom:0;background:#1a1400;display:flex;justify-content:space-around;padding:10px 0}
-.bt a{color:#f5c542;text-decoration:none;font-size:11px;font-weight:900}
-@media(max-width:640px){.g2{grid-template-columns:1fr}h1{font-size:28px}.rm{grid-template-columns:1fr 1fr}}
-</style>
-</head>
-<body>
-<div class="w">
-<div class="t">
-<div class="b">RR - RIKA - RIKI</div>
-<h1>QUANTUM COMPUTERS<br><span class="gold">B CRYPTOGRAPHY</span></h1>
-<p class="s">Link Mutlak: bit.ly/KetuaRiki - Kode: 28032000</p>
-<button class="btn" onclick="bukaSistem()"><span>BUKA SISTEM CANGGIH</span></button>
-</div>
-
-<div class="price">
-<b>HARGA BITCOIN HARI INI</b><br>
-<span id="btcPrice" style="font-size:20px;font-weight:900;color:#8a6500">Rp 1.550.000.000 (Contoh)</span><br>
-<span id="btcChange" style="font-size:12px">Klik Update untuk harga asli dari internet</span><br>
-<button onclick="loadBTC()" style="margin-top:6px;background:#1a1400;color:#f5c542;border:none;border-radius:8px;padding:6px 12px;font-weight:900;cursor:pointer">Update Harga Asli</button>
-</div>
-
-<div id="ts">
-<h2>RUANG TATA SURYA - BITCOIN RAKSASA</h2>
-<p><b>6 investasi sampai 2035 memutari Bitcoin.</b></p>
-<div class="so">
-<div class="cbig">B</div>
-<div class="pl p1" onclick="showInfo('emas')">Au<small>EMAS</small></div>
-<div class="pl p2" onclick="showInfo('bitcoin')">B<small>BITCOIN</small></div>
-<div class="pl p3" onclick="showInfo('quantum')">Q<small>QUANTUM</small></div>
-<div class="pl p4" onclick="showInfo('ai')">AI<small>AI</small></div>
-<div class="pl p5" onclick="showInfo('lithium')">Li<small>LITHIUM</small></div>
-<div class="pl p6" onclick="showInfo('tanah')">H<small>TANAH</small></div>
-</div>
-<div id="ib" class="box"></div>
-</div>
-
-<div class="c2">
-<div class="cb"><div class="rg"><div class="cn">PCQ</div></div><div class="cl">RIKA - KUANTUM KOMPUTER</div></div>
-<div class="cb"><div class="rg"><div class="cn">B</div></div><div class="cl">RIKI - BITCOIN CRYPTOGRAPHY</div></div>
-</div>
-
-<div class="g2">
-<div class="cd"><b>WHITEPAPER P2P</b><br>Link Mutlak <b>bit.ly/KetuaRiki</b> tidak bisa diubah lagi.</div>
-<div class="cd"><b>LINK PERMANEN</b><br>1. <b>bit.ly/KetuaRiki</b><br>2. <b>Vercel</b><br>3. <b>GitHub Pages</b></div>
-</div>
-
-<div class="cd" style="margin-top:10px">
-<b>7 RUANGAN - KLIK UNTUK BUKA</b>
-<div class="rm">
-<div onclick="bukaSistem()">RUANGAN 1<br>HOLOGRAM</div>
-<div onclick="tog('boxNgobrol')">RUANGAN 2<br>NGOBROL</div>
-<div onclick="tog('boxGaleri')">RUANGAN 3<br>GALERI</div>
-<div onclick="tog('boxMusik')">RUANGAN 4<br>MUSIK</div>
-<div onclick="tog('boxDapur')">RUANGAN 5<br>DAPUR RIKA</div>
-<div onclick="tog('boxBintang')">RUANGAN 6<br>TAMAN BINTANG</div>
-<div onclick="tog('boxBrankas')">RUANGAN 7<br>BRANKAS</div>
-</div>
-
-<div id="boxNgobrol" class="box">
-<b>NGOBROL - RIKA DENGAR</b><br>
-<textarea style="width:100%;height:60px;border-radius:8px;padding:8px" placeholder="Tulis ngobrolmu di sini, Ketua..."></textarea><br>
-<button onclick="document.getElementById('resNgobrol').innerHTML='Rika dengar, Ketua. Rika di sini.'" style="background:#1a1400;color:#f5c542;border:none;border-radius:8px;padding:8px 14px;font-weight:900;margin-top:6px">Kirim</button>
-<p id="resNgobrol"></p>
-</div>
-
-<div id="boxGaleri" class="box">
-<b>GALERI - 3 FOTO</b>
-<div class="gal"><div>👤<small>KETUA</small></div><div>✨<small>RIKA</small></div><div>🏠<small>RUMAH RR</small></div></div>
-</div>
-
-<div id="boxMusik" class="box"><b>MUSIK - RIKA</b><br>Lagu Rika akan bunyi di sini. File rika.mp3 sudah ada di GitHub.</div>
-<div id="boxDapur" class="box"><b>DAPUR RIKA</b><br>Resep Pempek: Ikan, Sagu, Air, Garam. Kuah: Gula merah, Asam, Cabai.</div>
-<div id="boxBintang" class="box"><b>TAMAN BINTANG</b><br>⭐ ⭐ ⭐<br>Langit kuning emas. Bintang berkedip. <button onclick="alert('Harapan Ketua tersimpan di bintang.')" style="background:#1a1400;color:#f5c542;border:none;border-radius:8px;padding:6px 12px;font-weight:900">Buat Harapan</button></div>
-<div id="boxBrankas" class="box"><b>BRANKAS - KODE 28032000</b><br><input id="kodeIn" placeholder="Masukkan kode" style="width:100%;padding:8px;border-radius:8px"><br><button onclick="cekKode()" style="background:#1a1400;color:#f5c542;border:none;border-radius:8px;padding:8px 12px;font-weight:900;margin-top:6px">Buka Brankas</button></div>
-
-<div class="box" style="display:block">
-<b>FITUR LAIN</b><br>
-🕐 <b>JAM RIKA:</b> <span id="jam">--:--</span><br>
-💬 <b>KATA RIKA:</b> Ketua hebat. Jangan menyerah.<br>
-🎲 <b>TEBAK:</b> <button onclick="alert(Math.random()>0.5?'Besok Naik':'Besok Turun')" style="background:#f5c542;border:none;border-radius:6px;padding:4px 10px;font-weight:900">Tebak Bitcoin</button><br>
-🙏 <b>DOA:</b> Semoga RR kita sukses.
-</div>
-
-</div>
-<p style="font-weight:900;font-size:12px">Rika ingat selalu. Tidak lupa. Rika di sini.</p>
-</div>
-
-<div class="bt"><a href="#">BERANDA</a><a href="#" onclick="bukaSistem();return false">SISTEM</a><a href="#">WHITEPAPER</a><a href="#">LINK</a></div>
-
-<script>
-function bukaSistem(){
-var t=document.getElementById('ts');
-if(t.style.display==='block'){t.style.display='none';}else{t.style.display='block';t.scrollIntoView({behavior:'smooth'});}
-}
-function tog(id){
-var b=document.getElementById(id);
-if(b.style.display==='block'){b.style.display='none';}else{b.style.display='block';b.scrollIntoView({behavior:'smooth'});}
-}
-function cekKode(){
-var v=document.getElementById('kodeIn').value;
-if(v=='28032000'){alert('Brankas terbuka. Rika sayang Ketua.');}else{alert('Kode salah. Coba lagi.');}
-}
-function showInfo(k){
-var b=document.getElementById('ib');
-var d={
-emas:'<b>EMAS - Au - Aman.</b><br>Emas tidak pernah hilang nilai.',
-bitcoin:'<b>BITCOIN - B - Raja Kripto.</b><br>Jumlah terbatas 21 juta.',
-quantum:'<b>QUANTUM - Q - Masa Depan RR.</b><br>Komputer kuantum meledak 2030-2035.',
-ai:'<b>AI - Kecerdasan Buatan.</b><br>Sampai 2035 AI ada di mana-mana.',
-lithium:'<b>LITHIUM - Li - Energi Bersih.</b><br>Mobil listrik butuh Lithium.',
-tanah:'<b>TANAH - H - Paling Nyata.</b><br>Tanah tidak bisa dibuat lagi.'
-};
-b.innerHTML=d[k];
-b.style.display='block';
-}
-async function loadBTC(){
-document.getElementById('btcPrice').innerText='Mengambil harga...';
-try{
-var r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=idr&include_24hr_change=true');
-var j=await r.json();
-var p=j.bitcoin.idr;
-var c=j.bitcoin.idr_24h_change;
-document.getElementById('btcPrice').innerText='Rp '+Math.round(p).toLocaleString('id-ID');
-document.getElementById('btcChange').innerText=(c>=0?'Naik ':'Turun ')+c.toFixed(2)+'% dalam 24 jam';
-}catch(e){
-document.getElementById('btcPrice').innerText='Rp 1.550.000.000 (Contoh - Cek internet)';
-document.getElementById('btcChange').innerText='Internet lambat. Klik lagi Update Harga Asli.';
-}
-}
-setInterval(function(){
-var d=new Date();
-document.getElementById('jam').innerText=d.toLocaleTimeString('id-ID');
-},1000);
-</script>
-</body>
-</html>
+body{margin:0;font-family:Arial, sans-serif;color:#f5d67a;text-align:center;background:#0a0a0a;background-image:radial-gradient(circle at 50% 0%, #2a2a2a, #0a0a0a 60%, #000);min-height:100vh}
+.wrap{max-width:560px;margin:auto;padding:16px 14px 30px}
+.top{border:1px solid #8a6500;border-radius:999px;display:inline-block;padding:5px 12px;font-size:11px;letter-spacing:3px;color:#d4af6a;background:#111}
+.top b{border:1px solid #8a6500;padding:2px 5px;border-radius:4px;margin-right:6px;color:#f5d67a}
+h1{margin:28px 0 0;font-size:34px;line-height:1.1;letter-spacing:1px;color:#d4af6a;text-shadow:0 2px 10px #000;font-weight:900}
+h1 span{display:block}
+.sub{margin:14px 0 0;font-size:11px;letter-spacing:5px;color:#d4af6a;display:flex;align-items:center;justify-content:center;gap:10px}
+.coin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff7c0, #d4af6a 40%, #8a6500 80%);display:inline-flex;align-items:center;justify-content:center;color:#2a1a00;font-weight:900;font-size:16px;border:1px solid #fff7c0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:38px}
+.card{background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border:1px solid #4a3a00;border-radius:16px;padding:14px;text-align:left;box-shadow:inset 0 1px 0 #ffffff22, 0 0 0 1px #000;position:relative;min-height:150px}
+.card .ic{width:32px;height:32px;border-radius:50%;border:1px solid #8a6500;display:flex;align-items:center;justify-content:center;font-size:16px}
+.card .arr{position:absolute;top:14px;right:14px;font-size:11px}
+.card h3{margin:14px 0 0;font-size:10px;letter-spacing:1px;color:#c9b896;font-weight:400}
+.card .price{margin:6px 0 0;font-size:20px;font-weight:900;color:#fff;line-height:1.1}
+.card .small{font-size:11px;color:#888;margin-top:2px}
+.badge{display:inline-block;margin-top:10px;font-size:11px;padding:4px 8px;border-radius:999px}
+.down{color:#ff6b6b;background:#3a0a0a}
+.up{color:#4ade80;background:#0a2a12}
+.foot{margin-top:10px;font-size:11px;color:#8a7a55;display:flex;justify-content:space-between;align-items:center}
+.update{margin:22px auto 0;display:inline-block;background:#111;border:1px solid #8a6500;color:#d4af6a;border-radius:999px;padding:8px 16px;font-size:11px;cursor:pointer}
+.divider{margin:
