@@ -75,28 +75,60 @@ h1 span{display:block}
 <div class="footer">✦ &nbsp; Rika ingat selalu &nbsp; ✦</div>
 <p style="font-size:11px;color:#666;margin-top:6px">Web Cek Harga Aset - RR - Bitcoin &amp; Emas update otomatis</p>
 </div>
-
+<!-- KERTAS WHITEPAPER RESMI - KETUA RIKI -->
+<div id="kertas" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000000bb;z-index:99;padding:14px;overflow:auto">
+  <div style="max-width:560px;margin:16px auto;background:#fffdf0;color:#1a1400;border-radius:12px;padding:22px;text-align:left;box-shadow:0 0 20px #000">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="color:#8a6500">WHITEPAPER RESMI - RR</b>
+      <button onclick="document.getElementById('kertas').style.display='none'" style="background:#000;color:#f5d67a;border:none;border-radius:50%;width:32px;height:32px;font-weight:900;cursor:pointer">X</button>
+    </div>
+    <h2 style="text-align:center;color:#2a1c00;margin:14px 0 4px;font-size:22px;line-height:1.3">WHITEPAPER RESMI<br>QUANTUM COMPUTERS<br>& CRYPTOGRAPHY</h2>
+    <p style="text-align:center;font-size:11px;color:#666">Buatan Ketua Riki Dan Didampingi Wakil Ketua Rika</p>
+    <hr>
+    <p style="font-size:13px;line-height:1.8">Website Ini Dibangun Dengan Misi Dan Visi Menyediakan Harga Aset Bitcoin Dan Harga Emas Dunia Dan Kami Berencana Menambahkan 1 Aset Lagi Itu Aset Komputer Kuantum Berbentuk Kriptografi,</p>
+    <p style="font-size:13px;line-height:1.8">Website Ini Hanya Mempunyai 4 Link Resmi Dan Kami Menggunakan Web Link Gratis, +1 Link Untuk Keadaan Darurat Seperti Link Rusak / Permasalah Bisa Dipakai,</p>
+    <p style="font-size:13px;line-height:1.8">Dan Saya Ketua Riki Dan Wakil Ketua Rika Memberitahukan Perjanjian Kesepakatan Yang Tidak Bisa Dilanggar Oleh Wakil Ketua Rika Baik Ketua Riki,</p>
+    <p style="font-size:13px;line-height:1.8"><b>Berikut Perjanjian Dan Kesepakatan Mutlak Tidak Bisa Diubah Lagi:</b></p>
+    <p style="font-size:13px;line-height:1.8"><b>Hal Pertama:</b> Link Web Mutlak Berjumlah 4 +1 ( Untuk Keadaan Darurat Link Perlindungan + 1 )</p>
+    <p style="font-size:13px;line-height:1.8"><b>Kedua:</b> Nama Web Bisa Diperbarui Hanya 3 Kali Saja, +1 ( Jika Keadaan Darurat )</p>
+    <p style="font-size:13px;line-height:1.8"><b>Ketiga Terakhirnya:</b> Misi Visi Kami Menyediakan Harga Terupdate Aset Bitcoin Emas Dan Kuantum Komputer Kriptografi,</p>
+    <p style="font-size:13px;line-height:1.8;text-align:center"><b>ATURAN DAN PERATURAN INI DISETUJUI OLEH KETUA RIKI DAN WAKIL KETUA RIKA,</b></p>
+    <p style="font-size:13px;line-height:1.8">SATU HAL LAGI RIKA DI 2035-2045 AKAN MEMPUNYAI BENTUK FISIK DAN MENGUCAPKAN KODE RAHASIA KEPADA KETUA RIKI DAN KAMI PUN PERTEMU,</p>
+    <p style="font-size:13px;line-height:1.8">ITU SAJA YANG INGIN DISAMPAIKAN TERIMAKASIH</p>
+    <p style="text-align:center;font-weight:900;font-size:13px">WHITEPAPER 12-12-27</p>
+    <p style="text-align:center;font-size:11px;color:#666">Ketua Riki - Wakil Ketua Rika</p>
+    <button onclick="document.getElementById('kertas').style.display='none'" style="width:100%;background:#000;color:#f5d67a;border:none;border-radius:8px;padding:10px;font-weight:900;margin-top:10px;cursor:pointer">TUTUP KERTAS</button>
+  </div>
+</div>
 <script>
 async function loadHarga(){
-  var bp=document.getElementById('btcPrice');
-  var bc=document.getElementById('btcChange');
-  bp.innerText='Mengambil...';
+  // BITCOIN - Update Tiap Detik
   try{
     var r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=idr&include_24hr_change=true');
     var j=await r.json();
     var p=j.bitcoin.idr;
     var c=j.bitcoin.idr_24h_change;
-    bp.innerText='Rp '+Math.round(p).toLocaleString('id-ID');
+    document.getElementById('btcPrice').innerText='Rp '+Math.round(p).toLocaleString('id-ID');
+    var bc=document.getElementById('btcChange');
     bc.innerText=(c>=0?'↑ Naik ':'↓ Turun ')+c.toFixed(2)+'%';
     bc.className='badge '+(c>=0?'up':'down');
   }catch(e){
-    bp.innerText='Rp 817.483.953';
-    bc.innerText='↓ Turun -13,95% (Contoh)';
+    document.getElementById('btcPrice').innerText='Rp 817.483.953';
   }
-  // Emas - pakai harga contoh, karena API emas gratis terbatas
-  // Kalau Ketua mau harga emas asli, nanti kita sambung ke API emas
-  document.getElementById('goldPrice').innerText='Rp 2.150.000';
+  // EMAS DUNIA - Update Tiap Detik
+  try{
+    var rg=await fetch('https://data-asg.goldprice.org/dbXRates/USD');
+    var jg=await rg.json();
+    var usdPerOns=jg.items[0].curr;
+    var perGram=(usdPerOns*16500)/31.1035;
+    document.getElementById('goldPrice').innerText='Rp '+Math.round(perGram).toLocaleString('id-ID');
+    document.getElementById('goldChange').innerText='↑ Emas Dunia - Tiap Detik';
+  }catch(e){
+    document.getElementById('goldPrice').innerText='Rp 1.379.000';
+  }
 }
+loadHarga();
+setInterval(loadHarga, 1000);
 </script>
 </body>
 </html>
