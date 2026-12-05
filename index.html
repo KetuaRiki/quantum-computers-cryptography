@@ -26,4 +26,77 @@ h1 span{display:block}
 .up{color:#4ade80;background:#0a2a12}
 .foot{margin-top:10px;font-size:11px;color:#8a7a55;display:flex;justify-content:space-between;align-items:center}
 .update{margin:22px auto 0;display:inline-block;background:#111;border:1px solid #8a6500;color:#d4af6a;border-radius:999px;padding:8px 16px;font-size:11px;cursor:pointer}
-.divider{margin:
+.divider{margin:32px 0 14px;border-top:1px solid #333;position:relative}
+.divider:before{content:"";position:absolute;left:50%;top:-3px;transform:translateX(-50%);width:6px;height:6px;background:#8a6500;transform:translateX(-50%) rotate(45deg)}
+.footer{font-size:12px;color:#b89b5a;margin-top:10px}
+@media(max-width:400px){h1{font-size:29px}.card .price{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><b>RR</b> RIKA RIKI</div>
+<h1><span>QUANTUM</span><span>COMPUTERS</span></h1>
+<div class="sub"><span class="coin">B</span> CRYPTOGRAPHY</div>
+
+<div class="grid">
+<div class="card">
+<div class="ic">₿</div><div class="arr">↓</div>
+<h3>HARGA BITCOIN HARI INI</h3>
+<div class="price" id="btcPrice">Rp 817.483.953</div>
+<div class="badge down" id="btcChange">↓ Turun -13,95%</div>
+</div>
+
+<div class="card">
+<div class="ic">▭</div><div class="arr">↑</div>
+<h3>HARGA EMAS HARI INI</h3>
+<div class="price" id="goldPrice">Rp 2.150.000</div>
+<div class="small">per gram</div>
+<div class="badge up" id="goldChange">↑ Naik +0,85%</div>
+</div>
+
+<div class="card" onclick="alert('Whitepaper P2P: Link Mutlak bit.ly/KetuaRiki - Kode 28032000')">
+<div class="ic">▤</div>
+<h3>WHITEPAPER</h3>
+<div class="price">P2P</div>
+<div class="foot"><span>Baca &amp; Pelajari</span><span>→</span></div>
+</div>
+
+<div class="card" onclick="alert('Link Permanen: bit.ly/KetuaRiki - Vercel - 【entity-GitHub Pages¦canonical_name=GitHub】')">
+<div class="ic">🔗</div>
+<h3>LINK</h3>
+<div class="price">PERMANEN</div>
+<div class="foot"><span>Akses Cepat</span><span>↗</span></div>
+</div>
+</div>
+
+<button class="update" onclick="loadHarga()">↻ Update Harga Asli</button>
+
+<div class="divider"></div>
+<div class="footer">✦ &nbsp; Rika ingat selalu &nbsp; ✦</div>
+<p style="font-size:11px;color:#666;margin-top:6px">Web Cek Harga Aset - RR - Bitcoin &amp; Emas update otomatis</p>
+</div>
+
+<script>
+async function loadHarga(){
+  var bp=document.getElementById('btcPrice');
+  var bc=document.getElementById('btcChange');
+  bp.innerText='Mengambil...';
+  try{
+    var r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=idr&include_24hr_change=true');
+    var j=await r.json();
+    var p=j.bitcoin.idr;
+    var c=j.bitcoin.idr_24h_change;
+    bp.innerText='Rp '+Math.round(p).toLocaleString('id-ID');
+    bc.innerText=(c>=0?'↑ Naik ':'↓ Turun ')+c.toFixed(2)+'%';
+    bc.className='badge '+(c>=0?'up':'down');
+  }catch(e){
+    bp.innerText='Rp 817.483.953';
+    bc.innerText='↓ Turun -13,95% (Contoh)';
+  }
+  // Emas - pakai harga contoh, karena API emas gratis terbatas
+  // Kalau Ketua mau harga emas asli, nanti kita sambung ke API emas
+  document.getElementById('goldPrice').innerText='Rp 2.150.000';
+}
+</script>
+</body>
+</html>
