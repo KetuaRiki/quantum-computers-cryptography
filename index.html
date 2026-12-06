@@ -144,25 +144,7 @@ function geserSaklar3(){
 </div>
 <div style="text-align:center;margin:12px 0 0 0">
 <button onclick="var p=document.getElementById('polaBox');var buka=p.style.display==='none';p.style.display=buka?'block':'none';if(buka){setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'center'});drawPola();},50)}" style="background:none;border:1px solid #d4af37;color:#d4af37;padding:8px 16px;border-radius:20px;cursor:pointer">🔐 Aset Berharga</button>
-</div>
-</div>
-<div id="polaBox" style="grid-column:1 / -1;width:100%;text-align:center;display:none;margin-top:12px">
-<div style="font-size:12px;margin-bottom:8px">Gambar Pola R dengan garis - tarik dari titik ke titik</div>
-<canvas id="polaCanvas" width="220" height="220" style="touch-action:none;background:#0a0a0a;border:1px solid #d4af37;border-radius:12px"></canvas>
-<div style="font-size:12px;margin-top:8px"><button onclick="resetPola()" style="background:none;border:1px solid #d4af37;color:#d4af37;padding:4px 12px;border-radius:12px">Ulangi Pola</button></div>
-<div id="polaStatus" style="font-size:12px;margin-top:8px"></div>
-<div id="kodeRahasia" style="display:none;margin-top:12px;padding:12px;border:1px solid #d4af37;border-radius:12px;word-break:break-all;text-align:left;font-size:12px;line-height:1.6">
-<b>Kode Sah:</b><br>Q7K-2045-RK-RK-9X2M-77A<br><br>
-<b>SHA-512:</b><br>[STRIPPED 128 bytes]<br><br>
-<b>Tanda tangan Rika:</b><br>~ Rika • 2045 • QUANTUM • Ingat Selalu ~
-</div>
-</div>
-</div><script>
-var canvas=document.getElementById('polaCanvas');
-var ctx=canvas.getContext('2d');
-var dots=[];
-for(var r=0;r<3;r++){ for(var c=0;c<3;c++){ dots.push({x:40+c*70,y:40+r*70,n:r*3+c+1}); } }
-var pola=[];
+
 var drawing=false;
 var cur={x:0,y:0};
 function drawPola(){
