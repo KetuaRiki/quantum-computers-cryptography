@@ -121,9 +121,9 @@ h1 span{display:block}
 <script>
 async function loadHarga(){
   try{
-    var r=await fetch('https://api.binance.us/api/v3/ticker/24hr?symbol=BTCUSDT');
+    var r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
     var j=await r.json();
-    var p=parseFloat(j.lastPrice); var c=parseFloat(j.priceChangePercent);
+    var p=j.bitcoin.usd; var c=j.bitcoin.usd_24h_change;
     document.getElementById('btcPrice').innerText='$'+p.toLocaleString('en-US');
     var bc=document.getElementById('btcChange');
     bc.innerText=(c>=0?'↑ Naik ':'↓ Turun ')+c.toFixed(2)+'%';
@@ -134,12 +134,11 @@ async function loadHarga(){
     var jg=await rg.json();
     var usdPerOns=jg.items[0].curr;
     document.getElementById('goldPrice').innerText='$'+usdPerOns.toLocaleString('en-US')+' / oz';
-    document.getElementById('goldChange').innerText='↑ Emas Dunia - 【entity-TradingView¦canonical_name=TradingView】';
+    document.getElementById('goldChange').innerText='↑ Emas Dunia - TradingView';
   }catch(e){}
 }
 loadHarga();
 setInterval(loadHarga, 50000);
-
 </script>
 </body>
 </html>
