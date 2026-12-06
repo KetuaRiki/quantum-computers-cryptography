@@ -121,7 +121,7 @@ h1 span{display:block}
 <script>
 async function loadHarga(){
   try{
-    var r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT');
+    var r=await fetch('https://api.binance.us/api/v3/ticker/24hr?symbol=BTCUSDT');
     var j=await r.json();
     var p=parseFloat(j.lastPrice); var c=parseFloat(j.priceChangePercent);
     document.getElementById('btcPrice').innerText='$'+p.toLocaleString('en-US');
@@ -138,7 +138,7 @@ async function loadHarga(){
   }catch(e){}
 }
 loadHarga();
-setInterval(loadHarga, 30000);
+setInterval(loadHarga, 50000);
 
 </script>
 </body>
