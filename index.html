@@ -75,8 +75,8 @@ h1 span{display:block}
 </div>
 
 <div class="card" onclick="var p=document.getElementById('pilihanLink');p.style.display=(p.style.display=='block'?'none':'block')">
-<div class="price">PERMANEN</div>
-<div class="small">3 Pilihan Link</div>
+<div class="price">KONTAK KETUA</div>
+<div class="small">3 HUBUNGI LEWAT</div>
 
 <div class="foot"><span>Klik - Pilih Link</span><span>→</span></div>
 <div id="pilihanLink" style="display:block;margin-top:10px">
@@ -120,7 +120,7 @@ h1 span{display:block}
 </div>
 <script>
 async function loadHarga(){
-  // BITCOIN - Update Tiap Detik
+  // BITCOIN - Update Tiap milidetik
   try{
     var r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=idr&include_24hr_change=true');
     var j=await r.json();
