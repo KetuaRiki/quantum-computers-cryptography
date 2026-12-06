@@ -125,6 +125,7 @@ async function loadHarga(){
     var j=await r.json();
     var p=j.bitcoin.usd; var c=j.bitcoin.usd_24h_change;
     document.getElementById('btcPrice').innerText='$'+p.toLocaleString('en-US');
+    document.getElementById('btcRupiah').innerText='≈ Rp '+(Math.round(p*18387)).toLocaleString('id-ID');
     var bc=document.getElementById('btcChange');
     bc.innerText=(c>=0?'↑ Naik ':'↓ Turun ')+c.toFixed(2)+'%';
     bc.className='badge '+(c>=0?'up':'down');
@@ -134,11 +135,12 @@ async function loadHarga(){
     var jg=await rg.json();
     var usdPerOns=jg.items[0].curr;
     document.getElementById('goldPrice').innerText='$'+usdPerOns.toLocaleString('en-US')+' / oz';
+    document.getElementById('goldRupiah').innerText='≈ Rp '+Math.round((usdPerOns*18387)/31.1035).toLocaleString('id-ID')+' / gram';
     document.getElementById('goldChange').innerText='↑ Emas Dunia - TradingView';
   }catch(e){}
 }
 loadHarga();
-setInterval(loadHarga, 50000);
+setInterval(loadHarga, 90000);
 </script>
 </body>
 </html>
