@@ -146,7 +146,7 @@ function geserSaklar3(){
 <button onclick="var p=document.getElementById('polaBox');var buka=p.style.display==='none';p.style.display=buka?'block':'none';if(buka){setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'center'});drawPola();},50)}" style="background:none;border:1px solid #d4af37;color:#d4af37;padding:8px 16px;border-radius:20px;cursor:pointer">🔐 Aset Berharga</button>
 </div>
 </div>
-<div id="polaBox" style="display:none;margin-top:12px;padding:12px;border:1px solid #d4af37;border-radius:12px">
+<<div id="polaBox" style="grid-column:1 / -1;width:100%;text-align:center;display:none;margin-top:12px">
 <div style="font-size:12px;margin-bottom:8px">Gambar Pola R dengan garis - tarik dari titik ke titik</div>
 <canvas id="polaCanvas" width="220" height="220" style="touch-action:none;background:#0a0a0a;border:1px solid #d4af37;border-radius:12px"></canvas>
 <div style="font-size:12px;margin-top:8px"><button onclick="resetPola()" style="background:none;border:1px solid #d4af37;color:#d4af37;padding:4px 12px;border-radius:12px">Ulangi Pola</button></div>
