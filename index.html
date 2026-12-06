@@ -78,7 +78,7 @@ h1 span{display:block}
 <div class="price">KONTAK ↓</div>
 <div class="small">HUBUNGI LEWAT</div>
 
-<div class="foot"><span>Klik - Pilih Link</span><span>→</span></div>
+<div class="foot"><span>Pilihan - Media</span><span>→</span></div>
 <div id="pilihanLink" style="display:block;margin-top:10px">
 <div class="foot" onclick="event.stopPropagation();window.open('https://www.facebook.com/profile.php?id=61595295929508','_blank')"><span style="display:inline-flex;width:22px;height:22px;margin-right:8pxborder-radius:50%;background 
 ;border-radius:50%;background:#1877F2;color:#fff;align-items:center;justify-content:center;font-weight:900;font-size:12px">f</span> Facebook Ketua </div>
@@ -120,33 +120,26 @@ h1 span{display:block}
 </div>
 <script>
 async function loadHarga(){
-  // BITCOIN - Update Tiap milidetik
   try{
-    var r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=idr&include_24hr_change=true');
+    var r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT');
     var j=await r.json();
-    var p=j.bitcoin.idr;
-    var c=j.bitcoin.idr_24h_change;
-    document.getElementById('btcPrice').innerText='Rp '+Math.round(p).toLocaleString('id-ID');
+    var p=parseFloat(j.lastPrice); var c=parseFloat(j.priceChangePercent);
+    document.getElementById('btcPrice').innerText='$'+p.toLocaleString('en-US');
     var bc=document.getElementById('btcChange');
     bc.innerText=(c>=0?'↑ Naik ':'↓ Turun ')+c.toFixed(2)+'%';
     bc.className='badge '+(c>=0?'up':'down');
-  }catch(e){
-    document.getElementById('btcPrice').innerText='Rp 817.483.953';
-  }
-  // EMAS DUNIA - Update Tiap Detik
+  }catch(e){}
   try{
     var rg=await fetch('https://data-asg.goldprice.org/dbXRates/USD');
     var jg=await rg.json();
     var usdPerOns=jg.items[0].curr;
-    var perGram=(usdPerOns*16500)/31.1035;
-    document.getElementById('goldPrice').innerText='Rp '+Math.round(perGram).toLocaleString('id-ID');
-    document.getElementById('goldChange').innerText='↑ Emas Dunia - Tiap Detik';
-  }catch(e){
-    document.getElementById('goldPrice').innerText='Rp 1.379.000';
-  }
+    document.getElementById('goldPrice').innerText='$'+usdPerOns.toLocaleString('en-US')+' / oz';
+    document.getElementById('goldChange').innerText='↑ Emas Dunia - 【entity-TradingView¦canonical_name=TradingView】';
+  }catch(e){}
 }
 loadHarga();
-setInterval(loadHarga, 1000);
+setInterval(loadHarga, 30000);
+
 </script>
 </body>
 </html>
