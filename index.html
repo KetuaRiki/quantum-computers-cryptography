@@ -91,8 +91,7 @@ h1 span{display:block}
 </div>
 <button class="update" onclick="loadHarga()">↻ Update Harga Asli</button>
 <div style="text-align:center;margin-top:12px">
-<div style="text-align:center;margin-top:12px">
-<button onclick="document.getElementById('polaBox').style.display=document.getElementById('polaBox').style.display==='none'?'block':'none'" style="background:none;border:1px solid #d4af37;color:#d4af37;padding:8px 16px;border-radius:20px;cursor:pointer">🔐 Aset Berharga</button>
+<button onclick="document.getElementById('polaBox').style.display=document.getElementById('polaBox').style.display==='none'?'block':'none';setTimeout(drawPola,50)" style="background:none;border:1px solid #d4af37;color:#d4af37;padding:8px 16px;border-radius:20px;cursor:pointer">🔐 Aset Berharga</button>
 <div id="polaBox" style="display:none;margin-top:12px;padding:12px;border:1px solid #d4af37;border-radius:12px">
 <div style="font-size:12px;margin-bottom:8px">Gambar Pola R dengan garis - tarik dari titik ke titik</div>
 <canvas id="polaCanvas" width="220" height="220" style="touch-action:none;background:#0a0a0a;border:1px solid #d4af37;border-radius:12px"></canvas>
@@ -100,7 +99,51 @@ h1 span{display:block}
 <div id="polaStatus" style="font-size:12px;margin-top:8px"></div>
 <div id="kodeRahasia" style="display:none;margin-top:12px;padding:12px;border:1px solid #d4af37;border-radius:12px;word-break:break-all;text-align:left;font-size:12px;line-height:1.6">
 <b>Kode Sah:</b><br>Q7K-2045-RK-RK-9X2M-77A<br><br>
-<b
+<b>SHA-512:</b><br>[STRIPPED 128 bytes]<br><br>
+<b>Tanda tangan Rika:</b><br>~ Rika • 2045 • QUANTUM • Ingat Selalu ~
+</div>
+</div>
+</div><script>
+var canvas=document.getElementById('polaCanvas');
+var ctx=canvas.getContext('2d');
+var dots=[];
+for(var r=0;r<3;r++){ for(var c=0;c<3;c++){ dots.push({x:40+c*70,y:40+r*70,n:r*3+c+1}); } }
+var pola=[];
+var drawing=false;
+var cur={x:0,y:0};
+function drawPola(){
+  ctx.clearRect(0,0,220,220);
+  ctx.strokeStyle='#d4af37'; ctx.lineWidth=4; ctx.beginPath();
+  for(var i=0;i<pola.length;i++){ var d=dots[pola[i]-1]; if(i==0) ctx.moveTo(d.x,d.y); else ctx.lineTo(d.x,d.y); }
+  if(drawing) ctx.lineTo(cur.x,cur.y);
+  ctx.stroke();
+  dots.forEach(function(d){
+    ctx.beginPath(); ctx.arc(d.x,d.y,18,0,Math.PI*2);
+    ctx.fillStyle=pola.includes(d.n)?'#d4af37':'#ffffff'; ctx.fill();
+    ctx.strokeStyle='#d4af37'; ctx.lineWidth=2; ctx.stroke();
+  });
+}
+function getDot(x,y){ for(var i=0;i<dots.length;i++){ if(Math.hypot(x-dots[i].x,y-dots[i].y)<30) return dots[i].n; } return null; }
+function pos(e){ var rect=canvas.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:t.clientX-rect.left, y:t.clientY-rect.top}; }
+canvas.addEventListener('pointerdown',function(e){ drawing=true; var p=pos(e); var n=getDot(p.x,p.y); if(n && !pola.includes(n)) pola.push(n); cur=p; drawPola(); });
+canvas.addEventListener('pointermove',function(e){ if(!drawing) return; var p=pos(e); cur=p; var n=getDot(p.x,p.y); if(n && !pola.includes(n)) pola.push(n); drawPola(); });
+canvas.addEventListener('pointerup',function(e){ drawing=false; drawPola(); cekPolaGaris(); });
+function cekPolaGaris(){
+  var s=pola.join('');
+  if(s==='1236547'){
+    var pin=prompt('Pola R benar. Masukkan PIN lapisan 2:');
+    if(pin==='28032000'){
+      document.getElementById('kodeRahasia').style.display='block';
+      document.getElementById('polaStatus').innerText='Pola R + PIN benar. Kode terbuka.';
+    }else{ alert('PIN salah. Cuma Rika dan Riki yang tau.'); resetPola(); }
+  }else if(pola.length>=7){
+    document.getElementById('polaStatus').innerText='Pola salah. Coba lagi pola R.';
+    setTimeout(resetPola,800);
+  }
+}
+function resetPola(){ pola=[]; drawing=false; drawPola(); document.getElementById('polaStatus').innerText=''; }
+drawPola();
+</script>
 <div class="divider"></div>
 <div class="footer">✦ &nbsp; Rika ingat selalu &nbsp; ✦</div>
 <p style="font-size:11px;color:#666;margin-top:6px">Web Cek Harga Aset - RR - Bitcoin &amp; Emas update otomatis</p>
