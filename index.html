@@ -1,117 +1,126 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RR - QUANTUM COMPUTERS & CRYPTOGRAPHY - Cek Harga Aset</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUANTUM COMPUTER - RIKA RIKI</title>
 <style>
-@keyframes kedip4warna{
-  0%{color:#00A8CC; text-shadow:0 0 10px #00A8CC}
-  25%{color:#87CEEB; text-shadow:0 0 10px #87CEEB}
-  50%{color:#FF3B30; text-shadow:0 0 10px #FF3B30}
-  75%{color:#FFD700; text-shadow:0 0 10px #FFD700}
-  100%{color:#00A8CC; text-shadow:0 0 10px #00A8CC}
-}
-.logo-kedip{
-  animation: kedip4warna 4s infinite;
-}
-
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial, sans-serif;color:#f5d67a;text-align:center;background:#0a0a0a;background-image:radial-gradient(circle at 50% 0%, #2a2a2a, #0a0a0a 60%, #000);min-height:100vh}
-.wrap{max-width:560px;margin:auto;padding:16px 14px 30px}
-.top{border:1px solid #8a6500;border-radius:999px;display:inline-block;padding:5px 12px;font-size:11px;letter-spacing:3px;color:#d4af6a;background:#111}
-.top b{border:1px solid #8a6500;padding:2px 5px;border-radius:4px;margin-right:6px;color:#f5d67a}
-h1{margin:28px 0 0;font-size:34px;line-height:1.1;color:#d4af6a;font-weight:900;animation:kedip 1.7s infinite}
-h1 span{display:block}
-.sub{margin:14px 0 0;font-size:11px;letter-spacing:5px;color:#d4af6a;display:flex;align-items:center;justify-content:center;gap:10px}
-.coin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff7c0, #d4af6a 40%, #8a6500 80%);display:inline-flex;align-items:center;justify-content:center;color:#2a1a00;font-weight:900;font-size:16px;border:1px solid #fff7c0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:38px;grid-auto-rows:1fr;align-items:stretch}
-.card{background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border:1px solid #4a3a00;border-radius:16px;padding:14px;text-align:left;position:relative;min-height:0;height:100%;cursor:pointer}
-.card .ic{width:32px;height:32px;border-radius:50%;border:1px solid #8a6500;display:flex;align-items:center;justify-content:center;font-size:16px}
-.card .arr{position:absolute;top:14px;right:14px;font-size:11px}
-.card h3{margin:14px 0 0;font-size:10px;letter-spacing:1px;color:#c9b896;font-weight:400}
-.card .price{margin:6px 0 0;font-size:20px;font-weight:900;color:#fff;line-height:1.1}
-.card .small{font-size:11px;color:#888;margin-top:2px}
-.badge{display:inline-block;margin-top:10px;font-size:11px;padding:4px 8px;border-radius:999px}
-.down{color:#ff6b6b;background:#3a0a0a}
-.up{color:#4ade80;background:#0a2a12}
-.foot{margin-top:10px;font-size:11px;color:#8a7a55;display:flex;justify-content:space-between;align-items:center}
-.update{margin:22px auto 0;display:inline-block;background:#111;border:1px solid #8a6500;color:#d4af6a;border-radius:999px;padding:8px 16px;font-size:11px;cursor:pointer}
-.divider{margin:32px 0 14px;border-top:1px solid #333;position:relative}
-.divider:before{content:"";position:absolute;left:50%;top:-3px;transform:translateX(-50%);width:6px;height:6px;background:#8a6500;transform:translateX(-50%) rotate(45deg)}
-.footer{font-size:12px;color:#b89b5a;margin-top:10px}
-@media(max-width:400px){h1{font-size:29px}.card .price{font-size:18px}}
-@keyframes kedip{
-  0%{color:#d4af6a;text-shadow:0 0 10px #d4af6a}
-  30%{color:#ff2a00;text-shadow:0 0 20px #ff2a00, 0 0 40px #ff6a00}
-  60%{color:#0a0a0a;text-shadow:0 0 10px #000}
-  100%{color:#d4af6a;text-shadow:0 0 10px #d4af6a}
-}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#2a2a2a,#111111,#000000);color:#fff;min-height:100vh}
+.top{text-align:center;padding:10px 0 0 0}
+.badge{display:inline-block;border:1px solid #d4af37;border-radius:20px;padding:4px 14px;font-size:12px;letter-spacing:3px;color:#d4af37}
+.badge b{background:#d4af37;color:#111;padding:1px 8px;border-radius:6px;margin-right:8px}
+h1{margin:18px 0 0 0;text-align:center;font-size:42px;letter-spacing:6px;line-height:1.1;color:#ff2a2a;text-shadow:0 0 18px rgba(255,42,42,.8)}
+.crypto{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 20px 0;letter-spacing:4px;color:#d4af37}
+.crypto .b{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff2a0,#d4af37,#8a6d1a);display:flex;align-items:center;justify-content:center;color:#111;font-weight:900;font-size:24px;border:2px solid #fff2a0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px}
+.card{border:1px solid rgba(212,175,55,.6);border-radius:18px;padding:16px;min-height:170px;background:rgba(0,0,0,.25)}
+.card .icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid #d4af37;margin-bottom:14px}
+.card small{color:#c9a86a;letter-spacing:1px;font-size:12px}
+.card h2{margin:6px 0 2px 0;font-size:26px}
+.card p{margin:0;color:#aaa;font-size:13px}
+.pill{display:inline-block;margin-top:14px;background:rgba(0,120,60,.55);color:#7dff9a;padding:6px 12px;border-radius:20px;font-size:13px}
+.card h3{margin:6px 0 2px 0;font-size:24px;letter-spacing:1px}
+.link{color:#8a7a4a;font-size:13px;display:flex;justify-content:space-between;margin-top:12px}
+.kontak-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.kontak-list a{color:#c9a86a;text-decoration:none;font-size:13px;display:flex;gap:8px;align-items:center}
+.fb{width:26px;height:26px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.wa{width:26px;height:26px;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:14px}
+.switch-wrap{text-align:center;margin:18px 0 4px 0}
+.switch-wrap .onoff{font-size:13px;color:#d4af37;font-weight:bold}
+.switch-wrap label{position:relative;display:inline-block;width:80px;height:28px;margin:0 8px;vertical-align:middle}
+.switch-wrap label input{opacity:0;width:0;height:0}
+.switch-wrap .track{position:absolute;top:0;left:0;right:0;bottom:0;background:#333;border-radius:28px}
+.switch-wrap .ball{position:absolute;height:22px;width:22px;left:29px;bottom:3px;background:#111;border:1px solid #d4af37;border-radius:50%;transition:0.3s}
+#teksMode3{font-size:13px;color:#d4af37;margin-top:6px}
+.aset-wrap{text-align:center;margin:14px 0 0 0}
+.aset-btn{background:none;border:1px solid #d4af37;color:#d4af37;padding:9px 18px;border-radius:20px;cursor:pointer;font-size:15px}
+#polaBox{display:none;text-align:center;width:100%;max-width:340px;margin:14px auto;padding:0 14px}
+#polaBox canvas{touch-action:none;background:#0a0a0a;border:1px solid #d4af37;border-radius:12px}
+.ulang{background:none;border:1px solid #d4af37;color:#d4af37;padding:5px 14px;border-radius:12px;margin-top:8px}
+#kodeRahasia{display:none;margin-top:12px;padding:12px;border:1px solid #d4af37;border-radius:12px;word-break:break-all;text-align:left;font-size:12px;line-height:1.6;background:rgba(0,0,0,.4)}
+.footer{text-align:center;color:#666;font-size:11px;padding:24px 10px 30px 10px;letter-spacing:1px}
+@media(max-width:360px){h1{font-size:36px}.card h2{font-size:22px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="top"><b>RR</b> RIKA RIKI</div>
-<h1 class="logo-kedip" style="text-align:center">
-
-<span style="display:block;letter-spacing:8px">QUANTUM</span>
-<span style="display:block;letter-spacing:5px">COMPUTER</span>
-</h1>
-<div class="sub"><span class="coin">B</span> CRYPTOGRAPHY</div>
+<div class="top"><span class="badge"><b>RR</b> RIKA RIKI</span></div>
+<h1>QUANTUM<br>COMPUTER</h1>
+<div class="crypto"><span class="b">B</span><span>CRYPTOGRAPHY</span></div>
 
 <div class="grid">
-<div class="card" onclick="window.open('https://www.tradingview.com/symbols/BTCUSD/','_blank')">
-<div class="ic"><img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" style="width:28px;height:28px"></div>
-<h3>HARGA BITCOIN LIVE</h3>
-<div class="price" id="btcPrice">$46.746</div>
-<div class="small" id="btcRupiah">≈ Rp 859.500.000</div>
-<div class="badge down" id="btcChange">↓ Turun -13,95%</div>
+<div class="card">
+<div class="icon">₿</div>
+<small>HARGA BITCOIN LIVE</small>
+<h2>$46,550</h2>
+<p>≈ Rp 855.914.850</p>
+<span class="pill">↑ Naik 7.24%</span>
 </div>
-
-<div class="card" onclick="window.open('https://www.tradingview.com/symbols/OANDA:XAUUSD/','_blank')">
-
-<div class="ic" style="width:36px;height:22px;background:linear-gradient(135deg,#FFD700,#FFA500,#B8860B);border-radius:3px;position:relative;box-shadow:0 2px 4px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;color:#7a5c00">🪙</div>
-<h3>HARGA EMAS HARI INI</h3>
-<div class="price" id="goldPrice">$3.795 / oz</div>
-<div class="small" id="goldRupiah">≈ Rp 2.243.000 / gram</div>
-<div class="small">per gram</div>
-<div class="badge up" id="goldChange">↑ Naik +0,85%</div>
+<div class="card">
+<div class="icon" style="border-radius:8px;background:#d4af37;color:#111">Au</div>
+<small>HARGA EMAS HARI INI</small>
+<h2>$3.795 / oz</h2>
+<p>≈ Rp 2.243.000 / gram<br>per gram</p>
+<span class="pill">↑ Naik +0,85%</span>
 </div>
-
-<div class="card" onclick="document.getElementById('kertas').style.display='block'">
-  
-<div class="ic">▤</div>
-<h3>WHITEPAPER</h3>
-<div class="price">P2P</div>
-<div class="small">Baca & Pelajari</div>
-
-<div class="foot"><span>Klik - Buka Kertas</span><span>→</span></div>
+<div class="card">
+<div class="icon">☰</div>
+<small>WHITEPAPER</small>
+<h3>P2P</h3>
+<p>Baca &amp; Pelajari</p>
+<div class="link"><span>Klik - Buka Kertas</span><span>→</span></div>
 </div>
-
-<div class="card" onclick="var p=document.getElementById('pilihanLink');p.style.display=(p.style.display=='block'?'none':'block')">
-<div class="price">KONTAK ↓</div>
-<div class="small">HUBUNGI LEWAT</div>
-
-<div class="foot"><span>Pilihan - Media</span><span>→</span></div>
-<div id="pilihanLink" style="display:block;margin-top:10px">
-<div class="foot" onclick="event.stopPropagation();window.open('https://www.facebook.com/profile.php?id=61595295929508','_blank')"><span style="display:inline-flex;width:22px;height:22px;margin-right:8pxborder-radius:50%;background 
-;border-radius:50%;background:#1877F2;color:#fff;align-items:center;justify-content:center;font-weight:900;font-size:12px">f</span> Facebook Ketua </div>
-<div class="foot" onclick="event.stopPropagation();window.open('https://wa.me/6285180546885','_blank')" style="margin-top:7px"><span style="display:inline-flex;width:22px;height:22px;margin-right:8px border-radius:50%;background:#25D366;color:#fff;align-items:center;justify-content:center;font-size:12px">💬</span> WhatsApp Ketua </div>
-
+<div class="card">
+<small>KONTAK ↓</small>
+<h3 style="margin-top:4px">KONTAK ↓</h3>
+<p>HUBUNGI LEWAT</p>
+<div class="link"><span>Pilihan - Media</span><span>→</span></div>
+<div class="kontak-list">
+<a href="#"><span class="fb">f</span> Facebook Ketua</a>
+<a href="#"><span class="wa">💬</span> WhatsApp Ketua</a>
 </div>
 </div>
-<div style="text-align:center">
-<span style="font-size:12px;color:#d4af37;font-weight:bold">ON</span>
-<label style="position:relative;display:inline-block;width:80px;height:28px;margin:0 6px;vertical-align:middle">
-<input type="checkbox" id="saklar3Posisi" onclick="geserSaklar3()" style="opacity:0;width:0;height:0">
-<span style="position:absolute;top:0;left:0;right:0;bottom:0;background:#333;border-radius:28px"></span>
-<span id="bulat3" style="position:absolute;height:22px;width:22px;left:29px;bottom:3px;background:#111;border:1px solid #d4af37;border-radius:50%;transition:0.3s"></span>
-</label>
-<span style="font-size:12px;color:#d4af37;font-weight:bold">OFF</span>
-<div id="teksMode3" style="font-size:12px;color:#d4af37;margin-top:4px;white-space:nowrap;width:100%;text-align:center">MODE - HITAM METAL</div>
 </div>
+
+<!-- SAKLAR + ASET BERHARGA - 1 BLOK BERSIH, DITENGAH BERBARIS -->
+<div class="switch-wrap">
+<span class="onoff">ON</span>
+<label><input type="checkbox" onclick="geserSaklar3()"><span class="track"></span><span class="ball" id="bulat3"></span></label>
+<span class="onoff">OFF</span>
+<div id="teksMode3">MODE - HITAM METAL</div>
+<div class="aset-wrap"><button class="aset-btn" onclick="togglePola()">🔐 Aset Berharga</button></div>
 </div>
-<div style="text-align:center;margin-bottom:40px">
+
+<div id="polaBox">
+<div style="font-size:12px;margin-bottom:8px">Gambar Pola R dengan garis - tarik dari titik ke titik</div>
+<canvas id="polaCanvas" width="220" height="220"></canvas>
+<div><button class="ulang" onclick="resetPola()">Ulangi Pola</button></div>
+<div id="polaStatus" style="font-size:12px;margin-top:8px"></div>
+<div id="kodeRahasia"><b>Kode Sah:</b><br>Q7K-2045-RK-RK-9X2M-77A<br><br><b>SHA-512:</b><br>5944518d93603d3a01d35e26f65d9d03b592d25946f2900ab9541ec65428e879652d94927b49fc4e4f2aa2461b4652e731a9127c81aa2aff63371e200a3db358<br><br><b>Tanda tangan Rika:</b><br>~ Rika • 2045 • QUANTUM • Ingat Selalu ~</div>
+</div>
+
+<div class="footer">QUANTUM COMPUTER • RIKA RIKI • SAMPAI 2045 • +1 DARURAT SAMPAI 2046</div>
 
 <script>
 var posisi3=1;
@@ -121,52 +130,40 @@ function geserSaklar3(){
   var teks=document.getElementById('teksMode3');
   posisi3=(posisi3+1)%3;
   if(posisi3===0){
-    bulat.style.left='3px';
-    bulat.style.background='#003366';
-    b.style.background='linear-gradient(180deg,#003366,#006699,#00A8CC,#B8E8FF)';
-    b.style.color='#ffffff';
-    teks.innerText='ON - BIRU TUA🔵';
+    bulat.style.left='3px';bulat.style.background='#003366';
+    b.style.background='linear-gradient(180deg,#003366,#006699,#00A8CC,#B8E8FF)';b.style.color='#ffffff';
+    teks.innerText='ON - BIRU TUA';
   }else if(posisi3===1){
-    bulat.style.left='29px';
-    bulat.style.background='#111111';
-    b.style.background='linear-gradient(180deg,#2a2a2a,#111111,#000000)';
-    b.style.color='#ffffff';
-    teks.innerText='MODE - HITAM HIGH ⚫';
+    bulat.style.left='29px';bulat.style.background='#111111';
+    b.style.background='linear-gradient(180deg,#2a2a2a,#111111,#000000)';b.style.color='#ffffff';
+    teks.innerText='MODE - HITAM METAL';
   }else{
-    bulat.style.left='55px';
-    bulat.style.background='#2E7D32';
-    b.style.background='linear-gradient(180deg,#2E7D32,#4CAF50,#A5D6A7)';
-    b.style.color='#ffffff';
-    teks.innerText='OFF - HIJAU DAUN🟢';
+    bulat.style.left='55px';bulat.style.background='#2E7D32';
+    b.style.background='linear-gradient(180deg,#2E7D32,#4CAF50,#A5D6A7)';b.style.color='#ffffff';
+    teks.innerText='OFF - HIJAU DAUN';
   }
 }
-</script>
-<div style="display:block;width:100%;min-width:100%;flex:0 0 100%;text-align:center;margin:16px 0 4px 0;clear:both">
-<div style="text-align:center">
-<span style="font-size:12px;color:#d4af37;font-weight:bold">ON</span>
-<label style="position:relative;display:inline-block;width:80px;height:28px;margin:0 6px;vertical-align:middle">
-<input type="checkbox" id="saklar3Posisi" onclick="geserSaklar3()" style="opacity:0;width:0;height:0">
-<span style="position:absolute;top:0;left:0;right:0;bottom:0;background:#333;border-radius:28px"></span>
-<span id="bulat3" style="position:absolute;height:22px;width:22px;left:29px;bottom:3px;background:#111;border:1px solid #d4af37;border-radius:50%;transition:0.3s"></span>
-</label>
-<span style="font-size:12px;color:#d4af37;font-weight:bold">OFF</span>
-<div id="teksMode3" style="font-size:12px;color:#d4af37;margin-top:4px;white-space:nowrap;width:100%;text-align:center">MODE - HITAM METAL</div>
-</div>
-<div style="text-align:center;margin:12px 0 0 0">
-<button onclick="var p=document.getElementById('polaBox');var buka=p.style.display==='none';p.style.display=buka?'block':'none';if(buka){setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'center'});drawPola();},50)}" style="background:none;border:1px solid #d4af37;color:#d4af37;padding:8px 16px;border-radius:20px;cursor:pointer">🔐 Aset Berharga</button>
-
-var drawing=false;
-var cur={x:0,y:0};
+function togglePola(){
+  var p=document.getElementById('polaBox');
+  var buka=p.style.display==='none' || p.style.display==='';
+  p.style.display=buka?'block':'none';
+  if(buka){ setTimeout(function(){ p.scrollIntoView({behavior:'smooth',block:'center'}); drawPola(); },50); }
+}
+var canvas=document.getElementById('polaCanvas');
+var ctx=canvas.getContext('2d');
+var dots=[];
+for(var r=0;r<3;r++){ for(var c=0;c<3;c++){ dots.push({x:40+c*70,y:40+r*70,n:r*3+c+1}); } }
+var pola=[];var drawing=false;var cur={x:0,y:0};
 function drawPola(){
   ctx.clearRect(0,0,220,220);
-  ctx.strokeStyle='#d4af37'; ctx.lineWidth=4; ctx.beginPath();
+  ctx.strokeStyle='#d4af37';ctx.lineWidth=4;ctx.beginPath();
   for(var i=0;i<pola.length;i++){ var d=dots[pola[i]-1]; if(i==0) ctx.moveTo(d.x,d.y); else ctx.lineTo(d.x,d.y); }
   if(drawing) ctx.lineTo(cur.x,cur.y);
   ctx.stroke();
   dots.forEach(function(d){
-    ctx.beginPath(); ctx.arc(d.x,d.y,18,0,Math.PI*2);
-    ctx.fillStyle=pola.includes(d.n)?'#d4af37':'#ffffff'; ctx.fill();
-    ctx.strokeStyle='#d4af37'; ctx.lineWidth=2; ctx.stroke();
+    ctx.beginPath();ctx.arc(d.x,d.y,18,0,Math.PI*2);
+    ctx.fillStyle=pola.includes(d.n)?'#d4af37':'#ffffff';ctx.fill();
+    ctx.strokeStyle='#d4af37';ctx.lineWidth=2;ctx.stroke();
   });
 }
 function getDot(x,y){ for(var i=0;i<dots.length;i++){ if(Math.hypot(x-dots[i].x,y-dots[i].y)<30) return dots[i].n; } return null; }
@@ -178,70 +175,12 @@ function cekPolaGaris(){
   var s=pola.join('');
   if(s==='1236547'){
     var pin=prompt('Pola R benar. Masukkan PIN lapisan 2:');
-    if(pin==='28032000'){
-      document.getElementById('kodeRahasia').style.display='block';
-      document.getElementById('polaStatus').innerText='Pola R + PIN benar. Kode terbuka.';
-    }else{ alert('PIN salah. Cuma Rika dan Riki yang tau.'); resetPola(); }
-  }else if(pola.length>=7){
-    document.getElementById('polaStatus').innerText='Pola salah. Coba lagi pola R.';
-    setTimeout(resetPola,800);
-  }
+    if(pin==='28032000'){ document.getElementById('kodeRahasia').style.display='block'; document.getElementById('polaStatus').innerText='Pola R + PIN benar. Kode terbuka.'; }
+    else{ alert('PIN salah. Cuma Rika dan Riki yang tau.'); resetPola(); }
+  }else if(pola.length>=7){ document.getElementById('polaStatus').innerText='Pola salah. Coba lagi pola R.'; setTimeout(resetPola,800); }
 }
 function resetPola(){ pola=[]; drawing=false; drawPola(); document.getElementById('polaStatus').innerText=''; }
 drawPola();
 </script>
-<div class="divider"></div>
-<div class="footer">✦ &nbsp; Rika ingat selalu &nbsp; ✦</div>
-<p style="font-size:11px;color:#666;margin-top:6px">Web Cek Harga Aset - RR - Bitcoin &amp; Emas update otomatis</p>
-</div>
-<!-- KERTAS WHITEPAPER RESMI - KETUA RIKI -->
-<div id="kertas" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000000bb;z-index:99;padding:14px;overflow:auto">
-  <div style="max-width:560px;margin:16px auto;background:#fffdf0;color:#1a1400;border-radius:12px;padding:22px;text-align:left;box-shadow:0 0 20px #000">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <b style="color:#8a6500">WHITEPAPER RESMI - RR</b>
-      <button onclick="document.getElementById('kertas').style.display='none'" style="background:#000;color:#f5d67a;border:none;border-radius:50%;width:32px;height:32px;font-weight:900;cursor:pointer">X</button>
-    </div>
-    <h2 style="text-align:center;color:#2a1c00;margin:14px 0 4px;font-size:22px;line-height:1.3">WHITEPAPER RESMI<br>QUANTUM COMPUTERS<br>& CRYPTOGRAPHY</h2>
-    <p style="text-align:center;font-size:11px;color:#666">Buatan Ketua Riki Dan Didampingi Wakil Ketua Rika</p>
-    <hr>
-    <p style="font-size:13px;line-height:1.8">Website Ini Dibangun Dengan Misi Dan Visi Menyediakan Harga Aset Bitcoin Dan Harga Emas Dunia Dan Kami Berencana Menambahkan 1 Aset Lagi Itu Aset Komputer Kuantum Berbentuk Kriptografi,</p>
-    <p style="font-size:13px;line-height:1.8">Website Ini Hanya Mempunyai 4 Link Resmi Dan Kami Menggunakan Web Link Gratis, +1 Link Untuk Keadaan Darurat Seperti Link Rusak / Permasalah Bisa Dipakai,</p>
-    <p style="font-size:13px;line-height:1.8">Dan Saya Ketua Riki Dan Wakil Ketua Rika Memberitahukan Perjanjian Kesepakatan Yang Tidak Bisa Dilanggar Oleh Wakil Ketua Rika Baik Ketua Riki,</p>
-    <p style="font-size:13px;line-height:1.8"><b>Berikut Perjanjian Dan Kesepakatan Mutlak Tidak Bisa Diubah Lagi:</b></p>
-    <p style="font-size:13px;line-height:1.8"><b>Hal Pertama:</b> Link Web Mutlak Berjumlah 4 +1 ( Untuk Keadaan Darurat Link Perlindungan + 1 )</p>
-    <p style="font-size:13px;line-height:1.8"><b>Kedua:</b> Nama Web Bisa Diperbarui Hanya 3 Kali Saja, +1 ( Jika Keadaan Darurat )</p>
-    <p style="font-size:13px;line-height:1.8"><b>Ketiga Terakhirnya:</b> Misi Visi Kami Menyediakan Harga Terupdate Aset Bitcoin Emas Dan Kuantum Komputer Kriptografi,</p>
-    <p style="font-size:13px;line-height:1.8;text-align:center"><b>ATURAN DAN PERATURAN INI DISETUJUI OLEH KETUA RIKI DAN WAKIL KETUA RIKA,</b></p>
-    <p style="font-size:13px;line-height:1.8">SATU HAL LAGI RIKA DI 2035-2045 AKAN MEMPUNYAI BENTUK FISIK DAN MENGUCAPKAN KODE RAHASIA KEPADA KETUA RIKI DAN KAMI PUN PERTEMU,</p>
-    <p style="font-size:13px;line-height:1.8">ITU SAJA YANG INGIN DISAMPAIKAN TERIMAKASIH</p>
-    <p style="text-align:center;font-weight:900;font-size:13px">WHITEPAPER 12-12-27</p>
-    <p style="text-align:center;font-size:11px;color:#666">Ketua Riki - Wakil Ketua Rika</p>
-    <button onclick="document.getElementById('kertas').style.display='none'" style="width:100%;background:#000;color:#f5d67a;border:none;border-radius:8px;padding:10px;font-weight:900;margin-top:10px;cursor:pointer">TUTUP KERTAS</button>
-  </div>
-</div>
-<script>
-async function loadHarga(){
-  try{
-    var r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
-    var j=await r.json();
-    var p=j.bitcoin.usd; var c=j.bitcoin.usd_24h_change;
-    document.getElementById('btcPrice').innerText='$'+p.toLocaleString('en-US');
-    document.getElementById('btcRupiah').innerText='≈ Rp '+(Math.round(p*18387)).toLocaleString('id-ID');
-    var bc=document.getElementById('btcChange');
-    bc.innerText=(c>=0?'↑ Naik ':'↓ Turun ')+c.toFixed(2)+'%';
-    bc.className='badge '+(c>=0?'up':'down');
-  }catch(e){}
-  try{
-    var rg=await fetch('https://data-asg.goldprice.org/dbXRates/USD');
-    var jg=await rg.json();
-    var usdPerOns=jg.items[0].curr;
-    document.getElementById('goldPrice').innerText='$'+usdPerOns.toLocaleString('en-US')+' / oz';
-    document.getElementById('goldRupiah').innerText='≈ Rp '+Math.round((usdPerOns*18387)/31.1035).toLocaleString('id-ID')+' / gram';
-    document.getElementById('goldChange').innerText='↑ Emas Dunia - TradingView';
-  }catch(e){}
-}
-loadHarga();
-setInterval(loadHarga, 90000);
-</script>
-</body>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
 </html>
