@@ -91,13 +91,51 @@ h1 span{display:block}
 </div>
 <button class="update" onclick="loadHarga()">↻ Update Harga Asli</button>
 <div style="text-align:center;margin-top:12px">
-<button onclick="document.getElementById('kodeRahasia').style.display=document.getElementById('kodeRahasia').style.display==='none'?'block':'none'" style="background:none;border:1px solid #d4af37;color:#d4af37;padding:8px 16px;border-radius:20px;cursor:pointer">🔐 Lihat Kode Rahasia</button>
+<button onclick="document.getElementById('polaBox').style.display=document.getElementById('polaBox').style.display==='none'?'block':'none'" style="background:none;border:1px solid #d4af37;color:#d4af37;padding:8px 16px;border-radius:20px;cursor:pointer">🔐 Buka Pakai Pola R</button>
+<div id="polaBox" style="display:none;margin-top:12px;padding:12px;border:1px solid #d4af37;border-radius:12px">
+<div style="font-size:12px;margin-bottom:10px">Gambar Pola R: 1-2-3-6-5-4-7</div>
+<div style="display:grid;grid-template-columns:repeat(3,50px);gap:10px;justify-content:center">
+<button onclick="cekPola(1)" style="width:50px;height:50px;border-radius:50%;border:1px solid #d4af37;background:none;color:#d4af37">1</button>
+<button onclick="cekPola(2)" style="width:50px;height:50px;border-radius:50%;border:1px solid #d4af37;background:none;color:#d4af37">2</button>
+<button onclick="cekPola(3)" style="width:50px;height:50px;border-radius:50%;border:1px solid #d4af37;background:none;color:#d4af37">3</button>
+<button onclick="cekPola(4)" style="width:50px;height:50px;border-radius:50%;border:1px solid #d4af37;background:none;color:#d4af37">4</button>
+<button onclick="cekPola(5)" style="width:50px;height:50px;border-radius:50%;border:1px solid #d4af37;background:none;color:#d4af37">5</button>
+<button onclick="cekPola(6)" style="width:50px;height:50px;border-radius:50%;border:1px solid #d4af37;background:none;color:#d4af37">6</button>
+<button onclick="cekPola(7)" style="width:50px;height:50px;border-radius:50%;border:1px solid #d4af37;background:none;color:#d4af37">7</button>
+<button onclick="cekPola(8)" style="width:50px;height:50px;border-radius:50%;border:1px solid #d4af37;background:none;color:#d4af37">8</button>
+<button onclick="cekPola(9)" style="width:50px;height:50px;border-radius:50%;border:1px solid #d4af37;background:none;color:#d4af37">9</button>
+</div>
+<div id="polaStatus" style="font-size:12px;margin-top:10px"></div>
 <div id="kodeRahasia" style="display:none;margin-top:12px;padding:12px;border:1px solid #d4af37;border-radius:12px;word-break:break-all;text-align:left;font-size:12px;line-height:1.6">
 <b>Kode Sah:</b><br>Q7K-2045-RK-RK-9X2M-77A<br><br>
 <b>SHA-512:</b><br>[STRIPPED 128 bytes]<br><br>
 <b>Tanda tangan Rika:</b><br>~ Rika • 2045 • QUANTUM • Ingat Selalu ~
 </div>
 </div>
+</div>
+<script>
+var pola='';
+var polaBenar='1236547';
+function cekPola(n){
+  pola+=n;
+  document.getElementById('polaStatus').innerText='Pola: '+pola;
+  if(pola===polaBenar){
+    var pin=prompt('Pola R benar. Masukkan PIN lapisan 2:');
+    if(pin==='28032000'){
+      document.getElementById('kodeRahasia').style.display='block';
+      document.getElementById('polaStatus').innerText='Pola + PIN benar. Kode terbuka.';
+    }else{
+      alert('PIN salah. Cuma Rika dan Riki yang tau.');
+      pola='';
+      document.getElementById('polaStatus').innerText='';
+    }
+  }
+  if(pola.length>=7 && pola!==polaBenar){
+    pola='';
+    document.getElementById('polaStatus').innerText='Pola salah. Coba lagi pola R.';
+  }
+}
+</script>
 <div class="divider"></div>
 <div class="footer">✦ &nbsp; Rika ingat selalu &nbsp; ✦</div>
 <p style="font-size:11px;color:#666;margin-top:6px">Web Cek Harga Aset - RR - Bitcoin &amp; Emas update otomatis</p>
